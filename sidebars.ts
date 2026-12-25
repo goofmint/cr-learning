@@ -59,7 +59,21 @@ const sidebars: SidebarsConfig = {
           label: 'CLIレビュー',
           collapsed: false,
           items: [
-            'cli-installation',
+            {
+              type: 'category',
+              label: 'CLIをインストールする',
+              link: {type: 'doc', id: 'cli-installation'},
+              collapsed: true,
+              items: [
+                'cli-installation/antigravity',
+                'cli-installation/chatgpt-desktop',
+                'cli-installation/claude-desktop',
+                'cli-installation/grok-build',
+                'cli-installation/orca',
+                'cli-installation/t3-code',
+                'cli-installation/other-agents',
+              ],
+            },
             'folder-implementation',
             'experience-cli-review',
           ],

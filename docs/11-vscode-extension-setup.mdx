@@ -20,7 +20,7 @@ PRレビューが「PRを作ったあとに GitHub 上で受けるレビュー�
 - 未コミット／コミット済みの変更にレビューを受けられる
 - 行ごとに、修正の提案や懸念点が表示される
 - 簡単な指摘は ワンクリックで修正 できる
-- 複雑な指摘は AIエージェント（Claude Code、Cursor、GitHub Copilot など）に投げて直してもらえる
+- 複雑な指摘は AIエージェント（Claude Code、Grok Build、GitHub Copilot など）に投げて直してもらえる
 
 無料プランでも IDE レビューを利用できます。ただし、1日に受けられる回数には上限（レート制限）があります。
 
@@ -33,10 +33,10 @@ PRレビューが「PRを作ったあとに GitHub 上で受けるレビュー�
 公式が動作対象として挙げているのは、次の3つです。
 
 - VS Code
-- Cursor
+- Grok Build
 - Devin Desktop
 
-Cursor や Devin Desktop は VS Code をベースにしたエディタなので、基本的に同じ拡張がそのまま動きます。この章では VS Code を例に進めます。
+Grok Build や Devin Desktop は VS Code をベースにしたエディタなので、基本的に同じ拡張がそのまま動きます。この章では VS Code を例に進めます。
 
 ## 前提
 
@@ -53,8 +53,7 @@ VS Code を開き、左側のサイドバーから 拡張機能（Extensions） 
 
 ブラウザから直接インストールしたい場合は、次のリンクからも入れられます。
 
-- [Visual Studio Marketplace: CodeRabbit](https://marketplace.visualstudio.com/items?itemName=CodeRabbit.coderabbit-vscode)
-- 短縮リンク: [https://coderabbit.link/vscode](https://coderabbit.link/vscode)
+- [Visual Studio Marketplace: CodeRabbit](https://coderabbit.link/vscode)
 
 リンクを開いて「Install」を押すと、VS Code が起動して拡張のインストール画面に切り替わります。
 
@@ -96,7 +95,7 @@ CodeRabbit 拡張には、次のような設定項目が用意されています
 
 上の `Agent Type` に出てくる 「Fix with AI」 は、CodeRabbit の指摘を AI エージェントに渡して直してもらう機能です。ワンクリックで適用できる小さな修正だけでなく、複雑な修正を Claude Code などのエージェントに任せられます。`Clipboard` を選ぶと、対応するエージェントがなくても、指示文をクリップボードにコピーして手動で渡せます。
 
-## ここまでで整ったもの
+## ここまでのまとめ
 
 - VS Code に CodeRabbit 拡張がインストールされ、サイドバーが開ける
 - CodeRabbit アカウントでログイン済み

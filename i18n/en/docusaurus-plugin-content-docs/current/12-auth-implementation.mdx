@@ -14,7 +14,7 @@ The goal of this chapter is to implement a login screen, sign-up, login, logout,
 :::note[How to Proceed in This Chapter]
 For this chapter, either of the following approaches is fine.
 
-- Use an AI coding tool (Claude Code, Cursor, GitHub Copilot, Codex, etc.) to implement it based on the sample prompts
+- Use an AI coding tool (Claude Code, Grok Build, GitHub Copilot, Codex, etc.) to implement it based on the sample prompts
 - Download the finished diff file and swap it in for your local files
 
 If your goal is to experience the IDE review in the next chapter, it is fine to use the finished diff and move ahead.
@@ -48,19 +48,6 @@ This time we add the following five things.
 | 4 | Make the bookmark API unusable when not logged in | `src/server/app.ts` |
 | 5 | Add a login screen and display that depends on the auth state | `src/client/App.tsx`, `src/client/styles.css` |
 
-The feature policy is as follows. This becomes the "spec" when you hand the implementation off to the AI, so make sure you understand it well.
-
-- Do not store passwords in plain text. Hash them with something like Node.js's standard `crypto.scrypt` before storing.
-- Do not store session tokens in the database in plain text either. Put the raw token in the cookie, and store a value hashed with something like SHA-256 in the DB.
-- Give the cookie `HttpOnly`, `SameSite=Lax`, and `Path=/`. Do not require `Secure` in the development environment.
-- Give sessions an expiration. Do not treat an expired session as logged in.
-- If the bookmark API is called when not logged in, return `401 Unauthorized`.
-- On logout, delete the session on the server side and also expire the cookie on the browser side.
-
-:::warning[This Is Not a Complete Production-Grade Authentication System]
-What we build in this chapter is an authentication feature as local teaching material. In a production service, there are additional things to consider, such as email verification, password reset, rate limiting, CSRF protection, audit logs, session rotation, and account lockout.
-:::
-
 ## The Overall Implementation \{#flow}
 
 Whether a user is logged in is determined by the session on the server side.
@@ -85,8 +72,6 @@ Confirm that all the steps in [Prepare the Development Environment](environment-
 Next, create a working Branch. Keep `main` as-is and make changes on a dedicated Branch.
 
 ```bash
-git checkout main
-git pull
 git checkout -b feature/auth
 ```
 
@@ -100,83 +85,26 @@ If you do not want to implement the authentication feature yourself and instead 
 
 Unzip it and apply it to your `bookmark-demo` working directory to get the state with the authentication feature added. After applying, open the `bookmark-demo` folder in VS Code and confirm that the Git changes are shown.
 
-:::note[Tips for Giving the AI Context]
-Adding a one-line description of "what kind of app this is" at the start of the prompt improves the AI's accuracy. It is good to prepend the following sentence to each prompt.
-
-> This is a local bookmark app running on Node.js + Hono + React + SQLite. Match the existing code's style, type definitions, and the way tests are written. This time we add an authentication feature, but implement it with an email address and password and an HTTP-only cookie session, not external OAuth.
-:::
-
 ## Sample Prompts \{#prompts}
 
-From here are the sample prompts per step. Run them one at a time, in order, and check the changes with `git diff` each time.
-
-The key is not for a human to write out all of the SQL and function bodies in advance. Have the AI agent first read the existing code, then implement in line with the project's conventions. In the prompts, convey only "what you want to achieve" and "the non-negotiable conditions."
+From here are the sample prompts per step. Run them one at a time, in order.
 
 ### Step 1: Implement Server-Side Authentication
 
 ```prompt
-Read the existing server implementation, migrations, and tests, then add an
-authentication feature that lets users log in with an email address and password.
-
-What I want to include:
-- The DB migration needed for authentication
-- APIs for account creation, login, logout, and login-state check
-- Making the bookmark API require authentication
-
-What I want you to follow:
-- Do not store passwords in plain text
-- Do not store session tokens in the DB in plain text either
-- Give the cookie HttpOnly / SameSite=Lax / Path=/
-- Make it runnable from http://127.0.0.1 in local development
-- On login failure, make it impossible to tell from the outside whether the
-  email address exists
-- Do not change the behavior of the existing bookmark API when logged in
+Add a server-side authentication feature that lets users log in with an email address and password. Provide APIs for account creation, login, logout, and login-state check, and make the bookmark API unusable unless logged in. Match how the existing code is written.
 ```
-
-:::note[Why Not Let React Read the Cookie]
-Adding `HttpOnly` makes the cookie unreadable from JavaScript. Because the React screen never handles the token directly, it becomes harder to steal the session token if an XSS occurs.
-:::
 
 ### Step 2: Build the Auth Flow into the Screen
 
 ```prompt
-Check the existing React screen and make the display switch naturally depending
-on the auth state.
-
-The user experience I expect:
-- When not logged in, the user sees the login / account creation screen, not the
-  bookmark list
-- After a successful login or account creation, the user can enter the existing
-  bookmark screen
-- While logged in, it is clear which email address is being used
-- The user can log out, and after logout the bookmark list is not visible
-- If the session expires or a 401 response is received, return to the login screen
-
-The conditions I want you to follow:
-- Do not heavily rework the UI of the existing bookmark operations
-- For API calls that use cookies, specify credentials: "include" as needed
-- Make the styling blend in with the existing screen
-- Make it practical as an operation screen, not a flashy landing page
+Build the auth flow into the React screen. When not logged in, show the login / account creation screen; once logged in, show the existing bookmark screen. Also make it possible to log out. Make the appearance blend in with the current screen.
 ```
 
 ### Step 3: Add Tests
 
 ```prompt
-Add tests for the authentication feature.
-
-First, check the existing test structure and match the same granularity and style.
-
-What I especially want to verify:
-- The shared processing that safely handles passwords and session tokens is not
-  broken
-- Account creation, login, logout, and login-state check work as expected
-- The bookmark API cannot be used when not logged in
-- When logged in, the existing bookmark API can be used as before
-- On the screen, the display switching for not-logged-in, after-login, and
-  after-logout can be verified
-
-Decide the test target file names and how to split them in line with the existing
-test structure.
+Add tests for the authentication feature. Match how the existing tests are written.
 ```
 
 Once the implementation is roughly done, run the build and the tests.

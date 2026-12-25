@@ -1,0 +1,33 @@
+---
+title: Set Up with the Claude Desktop App or Web
+sidebar_label: Claude Desktop
+---
+
+# Set Up with the Claude Desktop App or Web
+
+These are the steps for connecting the Claude desktop app and Claude on the web to CodeRabbit. You do not need the CodeRabbit CLI.
+
+:::warning[Review local changes with Claude Code]
+This integration is for checking CodeRabbit's review results on PRs in chat. For the next chapter, [Experience CLI Review](../17-experience-cli-review.mdx), follow the Claude Code steps in [Install the CLI](../15-cli-installation.mdx).
+:::
+
+## 1. Add the Plugin
+
+1. Open **Plugins** ([claude.ai/plugins](https://claude.ai/plugins)) in the sidebar
+2. Search for **CodeRabbit**, select it, and click **Add**
+
+## 2. Connect the Connector
+
+1. Open **Plugins** and filter by **Connectors**
+2. Select **CodeRabbit** and click **Connect**
+3. Choose your CodeRabbit organization in the browser and review the permissions
+
+## 3. Verify the Connection
+
+In chat, paste the URL of a PR you can access and ask Claude to summarize CodeRabbit's unresolved findings.
+
+```text
+Summarize the unresolved CodeRabbit findings on this PR
+```
+
+For details, see [CodeRabbit for Claude on the web and desktop](https://docs.coderabbit.ai/cli/claude) in the official documentation.

@@ -13,21 +13,6 @@ Complete [the folder organization implementation in the previous chapter](folder
 
 ## Start a CLI Review
 
-First, make sure you are in the `bookmark-demo` folder.
-
-```bash
-pwd
-git status
-```
-
-Next, check the state of the CLI.
-
-```bash
-cr doctor
-```
-
-If there are no problems, run the review.
-
 Ask your AI coding agent as follows.
 
 ```prompt
@@ -40,7 +25,7 @@ After fixing, show the following list:
 - What you fixed, or the reason you did not fix it
 ```
 
-With the CodeRabbit plugin for Codex or CodeRabbit Skills, the agent calls the CodeRabbit CLI based on your natural-language request. A review can take some time. When it finishes, the agent checks CodeRabbit's findings and fixes the valid ones.
+A review can take some time. When it finishes, the agent checks CodeRabbit's findings and fixes the valid ones.
 
 ## Check the Review Results and the Fixes
 
@@ -76,7 +61,7 @@ CodeRabbit's findings are not the final word. Read the code around the flagged l
 If you want to read the review results again, you can redisplay the most recent results.
 
 ```bash
-cr review findings
+coderabbit review findings
 ```
 
 This is useful when the terminal output has scrolled away during your fixes, or when you want the AI agent to re-check the previous results.
@@ -85,7 +70,6 @@ This is useful when the terminal output has scrolled away during your fixes, or 
 
 In this chapter, you experienced the flow of calling a CodeRabbit CLI review from an AI coding agent.
 
-- Checked the state of the CLI with `cr doctor`
 - Ran a review from the CodeRabbit plugin or Skills
 - Read the findings on the folder organization feature and judged their importance
 - Responded to the necessary findings and verified with `npm run build` and `npm test`

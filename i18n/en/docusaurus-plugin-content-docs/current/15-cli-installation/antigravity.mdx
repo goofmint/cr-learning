@@ -1,0 +1,43 @@
+---
+title: Set Up with Antigravity
+sidebar_label: Antigravity
+---
+
+# Set Up with Antigravity
+
+These are the steps for using CodeRabbit reviews from the Google Antigravity app or the CLI (`agy`).
+
+Finish steps 1 to 3 of [Install the CLI](../15-cli-installation.mdx) to install the CodeRabbit CLI and log in before you continue.
+
+:::note[For the Antigravity IDE]
+In the VS Code-based Antigravity IDE, you use the CodeRabbit IDE extension. See [Set Up the VS Code Extension](../11-vscode-extension-setup.mdx).
+:::
+
+## 1. Install the Plugin
+
+### In the App
+
+Open **Customizations** in the left sidebar, find **CodeRabbit** in the marketplace, and click **+** on the card.
+
+### In the CLI
+
+```bash
+agy plugin install coderabbit
+```
+
+## 2. Verify the Installation
+
+- App: CodeRabbit appears under **Customizations** > **Installed**
+- CLI: `agy plugin list` shows `coderabbit` as enabled
+
+## 3. Request a Review
+
+Ask Antigravity in plain language.
+
+```text
+Review my current changes with CodeRabbit
+```
+
+A review can take a while. If the skill does not activate, name it in your request, such as "use the code-review skill".
+
+For details, see [CodeRabbit for Antigravity](https://docs.coderabbit.ai/cli/antigravity) in the official documentation.

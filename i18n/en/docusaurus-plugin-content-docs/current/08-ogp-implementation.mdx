@@ -12,49 +12,22 @@ Add a feature to Bookmark Demo that displays the OGP image as a thumbnail.
 The goal of this chapter is to display the linked pages' OGP images as thumbnails in the bookmark list.
 
 :::note[How to work through this chapter]
-In this hands-on exercise you implement the feature using an AI coding tool (Claude Code, Cursor, GitHub Copilot, or any other — it does not matter which). This chapter provides sample prompts you can paste in as-is.
+In this hands-on exercise you implement the feature using an AI coding tool (Claude Code, Grok Build, GitHub Copilot, or any other — it does not matter which). This chapter provides sample prompts you can paste in as-is.
 
 The end of the chapter provides [a way to download the finished version and swap it in](#fallback).
 :::
 
 ## What is OGP? \{#what-is-ogp}
 
-OGP (Open Graph Protocol) is a mechanism a web page uses to declare "when this page is shared on social media and the like, use this title, description, and image."
-
-For example, when you paste a news article URL into X or Slack, a card with the article's image is shown. That is built by reading OGP information.
-
-OGP is written inside the HTML `<head>` as `<meta>` tags like the following.
-
-```html
-<meta property="og:title" content="The article title" />
-<meta property="og:description" content="The article summary" />
-<meta property="og:image" content="https://example.com/cover.png" />
-```
-
-This time, of these, we fetch `og:image` (the representative image of the page) and display it as a thumbnail in the bookmark list.
-
-:::note[Why store the image instead of using it directly]
-If you point an `<img src>` directly at another site's image URL, the moment that site deletes or replaces the image, your display breaks too. To avoid this, this time we copy the image to local storage (`data/ogp/`) once and then display it. This folder is created automatically when the app starts.
-:::
+OGP (Open Graph Protocol) is how a web page specifies, with `<meta>` tags, the title and image shown as a card when its URL is shared on social media and the like. This time we fetch `og:image` and display it as a thumbnail in the bookmark list.
 
 ## Scope of This Implementation \{#scope}
 
-This time we add the following five things.
+This time we add the following three things.
 
-| # | What to do | Mainly changed files |
-| --- | --- | --- |
-| 1 | Add a column to bookmarks that stores the OGP image path | `migrations/0003_add_ogp_image.sql` (new) |
-| 2 | Create the process that fetches an OGP image from a URL and stores it locally | `src/server/ogp.ts`, `src/server/storage.ts` |
-| 3 | Call 2 when adding/updating a bookmark, and add an API to serve the image | `src/server/app.ts`, `src/shared/bookmarks.ts` |
-| 4 | Show the thumbnail on the list screen | `src/client/App.tsx`, `src/client/styles.css` |
-| 5 | Add tests for 1–4 | `test/ogp.test.ts` (new) and others |
-
-The feature policy is as follows. This becomes the "spec" you hand to the AI, so make sure you understand it well.
-
-- OGP image fetching is best-effort. Even for a page with no image or where fetching fails, saving the bookmark itself must always succeed.
-- When there is no image, set the OGP image path to an empty string and do not show a thumbnail in the list.
-- Only store real image files (PNG/JPEG/WebP/GIF/AVIF). Do not store files that are too large.
-- Do not expose saved images directly. Serve them through the `/ogp/:name` API.
+1. Fetch and store the OGP image from a URL, and return it from the API
+2. Show the thumbnail on the list screen
+3. Add tests
 
 ## The Overall Implementation \{#flow}
 
@@ -78,121 +51,31 @@ Confirm that all the steps in [Prepare the Development Environment](environment-
 Next, create a working Branch. Keep `main` as-is and make changes on a dedicated Branch.
 
 ```bash
-git checkout main
-git pull
 git checkout -b feature/ogp-image
 ```
 
 Open your AI coding tool in this `bookmark-demo` folder.
 
-:::note[Tip for telling the AI the context]
-Adding a sentence about "what kind of app this is" at the start of the prompt improves the AI's accuracy. It is good to prepend the following sentence to each prompt.
-
-> This is a local bookmark app running on Node.js + Hono + React + SQLite. The database is `data/bookmarks.sqlite`, and OGP images are stored under `data/ogp/`. Match the existing code's style and comment granularity.
-:::
-
 ## Sample Prompts \{#prompts}
 
-From here are the sample prompts per step. Run them one at a time, in order, and check the changes with `git diff` each time. Splitting it into steps rather than asking for everything at once makes the AI's implementation more stable and easier to review.
+From here are the sample prompts per step. Run them one at a time, in order.
 
-### Step 1: Add a column to the database
+### Step 1: Implement the Server Side
 
 ```prompt
-Create a new migration named 0003_add_ogp_image.sql in the migrations folder.
-Add a TEXT column called ogp_image_url to the bookmarks table.
-Make it NOT NULL with a default value of the empty string ''.
-Existing rows and the seed data have no og:image, so explain in a comment
-that the empty string is fine for them.
+Fetch the OGP image (og:image) from a bookmark's URL, save it under data/ogp/, and store its path when a bookmark is created or updated. Return the path from the list API, and also add an API that serves the saved images. Match how the existing code is written.
 ```
 
-Once created, the migration is applied automatically the next time the server starts.
-
-### Step 2: The process that fetches and stores the OGP image
+### Step 2: Show Thumbnails in the List
 
 ```prompt
-Update src/server/ogp.ts and src/server/storage.ts as needed. Provide the following functions.
-
-1. extractOgImageUrl(html, baseUrl): extract the first og:image URL from an
-   HTML string.
-   - Scan <meta> tags and find one whose property or name is "og:image"
-     ("og:image:url" is also acceptable)
-   - Take the value of the content attribute
-   - Resolve relative URLs against baseUrl into absolute URLs
-   - Return null for anything other than http/https
-   - Return null if none is found
-
-2. storeOgpImage(pageUrl, storageDir, fetcher = fetch): the return value is a string.
-   - Fetch the HTML of pageUrl (5-second timeout, send a User-Agent)
-   - Return "" if the content-type is not text/html
-   - Get the image URL with extractOgImageUrl; return "" if none
-   - Fetch the image; return "" if the content-type is not one of
-     image/png, image/jpeg, image/webp, image/gif, image/avif
-   - Return "" if the size is 0 or over 5MB
-   - Use crypto.randomUUID() to create a <uuid>.<ext> filename and save it under `storageDir`
-   - Return the stored path "/ogp/<uuid>.<ext>"
-   - If anything fails, always return "" (so it does not block saving the bookmark)
-
-Do not use classes; write in the same function style as the existing code.
+In the bookmark list, show a thumbnail for bookmarks that have an OGP image. Make the appearance blend in with the current screen.
 ```
 
-:::note[Why take `fetcher = fetch` as an argument]
-So that in tests you can inject fake responses without making real network requests. If you tell the AI "design it to be testable," it adds this kind of consideration.
-:::
-
-### Step 3: Integrate with the API and serve the image
+### Step 3: Add Tests
 
 ```prompt
-Add ogpImageUrl: string to the Bookmark type in src/shared/bookmarks.ts.
-
-Change src/server/app.ts as follows.
-- Add ogp_image_url / ogpImageUrl to the BookmarkRow type and toBookmark
-  (fall back to "" for existing rows)
-- Add the ogp_image_url column to the list/create/update SQL
-- In POST /api/bookmarks and PUT /api/bookmarks/:id, before saving call
-  storeOgpImage(url, storageDir) and save its return value as ogp_image_url
-- Add a GET /ogp/:name route. Read the locally saved image; return 404 JSON if
-  missing, otherwise return it carrying over the content-type.
-  Add cache-control: public, max-age=86400, immutable
-
-Always keep the design where bookmark saving succeeds even if OGP fetching fails.
-Match the way the existing comments are written.
-```
-
-### Step 4: Show the thumbnail in the list
-
-```prompt
-In src/client/App.tsx, in the part that displays a single bookmark (the normal
-display, not the edit form), show an <img> only when bookmark.ogpImageUrl exists.
-- className="bookmark-thumb", alt="", aria-hidden="true", loading="lazy"
-- Show nothing when there is no image
-
-Add a .bookmark-thumb style to src/client/styles.css.
-- Fixed width 120px and height 90px, object-fit: cover, rounded corners,
-  a thin border
-- Use :has(.bookmark-thumb) so an image column appears only when a thumbnail exists
-- Adjust to a slightly smaller size at phone widths
-Do not break the existing layout (grid).
-```
-
-### Step 5: Add tests
-
-```prompt
-Add the following tests with Vitest.
-
-test/ogp.test.ts (new)
-- extractOgImageUrl: absolute URL extraction / relative URL resolution /
-  null when no og:image / excluding non-http(s)
-- storeOgpImage: stores the image and returns the path / "" when no og:image /
-  "" for a disallowed content-type / "" when the page fetch fails
-  (pass a fake fetch to the fetcher argument so it does not make network requests)
-
-In test/worker.test.ts, add that ogp_image_url is saved on creation, that
-GET /ogp/:name returns the image, and that it returns 404 when missing.
-
-In test/App.test.tsx, add that the thumbnail is shown when ogpImageUrl exists
-and not shown when it does not.
-
-Match the way the existing tests and mocks are written.
+Add tests for fetching and saving OGP images, the API, and the screen display. Match how the existing tests are written.
 ```
 
 Once the implementation is roughly done, run the build and the tests.

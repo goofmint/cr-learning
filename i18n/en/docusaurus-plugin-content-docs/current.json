@@ -30,5 +30,9 @@
   "sidebar.tutorialSidebar.category.振り返り編": {
     "message": "Reflection",
     "description": "The label for category 振り返り編 in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.CLIをインストールする": {
+    "message": "Install the CLI",
+    "description": "The label for category CLIをインストールする in sidebar tutorialSidebar"
   }
 }
