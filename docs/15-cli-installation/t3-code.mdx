@@ -8,12 +8,12 @@ sidebar_label: T3 Code
 T3 CodeからCodeRabbitに接続するための手順です。PRのレビュー結果をエージェントから参照できるようになります。
 
 :::warning[手元の変更のレビューはCLIを直接実行します]
-この連携だけでは、手元の変更に対するレビューは実行されません。次章の [CLIレビューを体験する](../17-experience-cli-review.mdx) では、[CLIをインストールする](../15-cli-installation.mdx) の手順でCLIをインストールし、ターミナルから `cr review --uncommitted` を実行してください。
+この連携だけでは、手元の変更に対するレビューは実行されません。次章の [CLIレビューを体験する](../17-experience-cli-review.mdx) では、[CLIをインストールする](../15-cli-installation.mdx) の手順でCLIをインストールし、ターミナルから `coderabbit review --uncommitted --include-untracked` を実行してください。
 :::
 
 ## 1. サーバーを追加する
 
-**Settings → Tools** で **Add server** を選択し、名前を `coderabbit`、URLを `https://mcp.coderabbit.ai/` にします。
+**Settings → Tools** で **Add server** を選択し、名前を `coderabbit`、URLを `https://mcp.coderabbit.ai/` にします。EU組織の場合は `https://mcp.eu.coderabbit.ai/` です。
 
 ## 2. サインインする
 

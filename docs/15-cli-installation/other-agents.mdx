@@ -14,13 +14,13 @@ sidebar_label: その他のエージェント（Skills）
 次のコマンドを実行すると、CodeRabbit CLIがインストール済みのエージェント（Codex、Claude Code、Grok Build、Gemini CLI、GitHub Copilot）を検出し、Skillsをインストールします。インストール先が表示されるので、確認して進めます。
 
 ```bash
-cr skills
+coderabbit skills
 ```
 
-上記の対象外のエージェントを使っている場合は、次のコマンドでインストールします。
+上記の対象外のエージェントを使っている場合は、次のコマンドでユーザー単位にインストールします。
 
 ```bash
-npx skills add coderabbitai/skills
+npx skills add coderabbitai/skills -g
 ```
 
 ## 2. レビューを依頼する

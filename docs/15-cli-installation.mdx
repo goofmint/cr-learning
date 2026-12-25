@@ -62,14 +62,12 @@ irm https://cli.coderabbit.ai/install.ps1 | iex
 
 インストール後、新しいPowerShellウィンドウを開いてください。
 
-`coderabbit` コマンドと `cr` コマンドは同じCLIを指します。この教材では短い `cr` を使います。
-
 ## 2. インストールを確認する
 
 次のコマンドで、CLIが使えるか確認します。
 
 ```bash
-cr --version
+coderabbit --version
 ```
 
 バージョンが表示されれば、CLIはインストールできています。CLI自体が見つからない場合は、ターミナルを開き直すか、インストール先がPATHに含まれているか確認してください。
@@ -79,7 +77,7 @@ cr --version
 CLIからCodeRabbitアカウントにログインします。
 
 ```bash
-cr auth login
+coderabbit auth login
 ```
 
 ブラウザが開くので、CodeRabbitにサインインします。
@@ -87,7 +85,7 @@ cr auth login
 ログインできたら、状態を確認します。
 
 ```bash
-cr auth status
+coderabbit auth status
 ```
 
 ## 4. AIコーディングエージェント側をセットアップする
@@ -147,7 +145,7 @@ ChatGPTデスクトップアプリのCodexモードを使う場合は、[ChatGPT
 この章では、CodeRabbit CLIをインストールし、AIコーディングエージェントから呼び出せるようにしました。
 
 - CodeRabbit CLIをインストールした
-- `cr auth login` でログインした
+- `coderabbit auth login` でログインした
 - Claude CodeまたはCodex CLIにCodeRabbitプラグインをセットアップした
 
 次の章では、CLIレビューの題材として、Bookmark Demoにフォルダ分け機能を実装します。

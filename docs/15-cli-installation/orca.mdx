@@ -8,7 +8,7 @@ sidebar_label: Orca
 OrcaからCodeRabbitに接続するための手順です。PRのレビュー結果をエージェントから参照できるようになります。
 
 :::warning[手元の変更のレビューはCLIを直接実行します]
-この連携だけでは、手元の変更に対するレビューは実行されません。次章の [CLIレビューを体験する](../17-experience-cli-review.mdx) では、[CLIをインストールする](../15-cli-installation.mdx) の手順でCLIをインストールし、ターミナルから `cr review --uncommitted` を実行してください。
+この連携だけでは、手元の変更に対するレビューは実行されません。次章の [CLIレビューを体験する](../17-experience-cli-review.mdx) では、[CLIをインストールする](../15-cli-installation.mdx) の手順でCLIをインストールし、ターミナルから `coderabbit review --uncommitted --include-untracked` を実行してください。
 :::
 
 ## 1. プラグインをインストールする
@@ -16,6 +16,8 @@ OrcaからCodeRabbitに接続するための手順です。PRのレビュー結�
 1. [orca.dev/plugins/coderabbitai/skills](https://orca.dev/plugins/coderabbitai/skills) を開き、**Open in Orca** を選択します
 2. プラグインをインストールして有効化します
 3. **Settings → MCP servers → From plugins** で **CodeRabbit** を選択します
+
+EU組織の場合は、プラグインの代わりに **Settings → MCP servers** でサーバーを追加し、名前を `coderabbit`、URLを `https://mcp.eu.coderabbit.ai/` にします。
 
 ## 2. サインインする
 

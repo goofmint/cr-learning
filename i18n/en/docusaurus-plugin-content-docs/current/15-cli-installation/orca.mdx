@@ -8,7 +8,7 @@ sidebar_label: Orca
 These are the steps for connecting Orca to CodeRabbit. The agent can then read CodeRabbit's review results on PRs.
 
 :::warning[Review local changes by running the CLI directly]
-This integration alone does not run reviews on local changes. For the next chapter, [Experience CLI Review](../17-experience-cli-review.mdx), install the CLI by following [Install the CLI](../15-cli-installation.mdx) and run `cr review --uncommitted` from your terminal.
+This integration alone does not run reviews on local changes. For the next chapter, [Experience CLI Review](../17-experience-cli-review.mdx), install the CLI by following [Install the CLI](../15-cli-installation.mdx) and run `coderabbit review --uncommitted --include-untracked` from your terminal.
 :::
 
 ## 1. Install the Plugin
@@ -16,6 +16,8 @@ This integration alone does not run reviews on local changes. For the next chapt
 1. Open [orca.dev/plugins/coderabbitai/skills](https://orca.dev/plugins/coderabbitai/skills) and select **Open in Orca**
 2. Install and enable the plugin
 3. In **Settings → MCP servers → From plugins**, select **CodeRabbit**
+
+For an EU organization, instead of the plugin, add a server in **Settings → MCP servers** named `coderabbit` with the URL `https://mcp.eu.coderabbit.ai/`.
 
 ## 2. Sign In
 

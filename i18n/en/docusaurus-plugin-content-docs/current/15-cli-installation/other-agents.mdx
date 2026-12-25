@@ -14,13 +14,13 @@ Finish steps 1 to 3 of [Install the CLI](../15-cli-installation.mdx) to install 
 The following command makes the CodeRabbit CLI detect installed agents (Codex, Claude Code, Grok Build, Gemini CLI, and GitHub Copilot) and install the Skills. It shows the install locations, so confirm and continue.
 
 ```bash
-cr skills
+coderabbit skills
 ```
 
-If your agent is not in that list, install with the following command.
+If your agent is not in that list, install at the user level with the following command.
 
 ```bash
-npx skills add coderabbitai/skills
+npx skills add coderabbitai/skills -g
 ```
 
 ## 2. Request a Review

@@ -8,12 +8,12 @@ sidebar_label: T3 Code
 These are the steps for connecting T3 Code to CodeRabbit. The agent can then read CodeRabbit's review results on PRs.
 
 :::warning[Review local changes by running the CLI directly]
-This integration alone does not run reviews on local changes. For the next chapter, [Experience CLI Review](../17-experience-cli-review.mdx), install the CLI by following [Install the CLI](../15-cli-installation.mdx) and run `cr review --uncommitted` from your terminal.
+This integration alone does not run reviews on local changes. For the next chapter, [Experience CLI Review](../17-experience-cli-review.mdx), install the CLI by following [Install the CLI](../15-cli-installation.mdx) and run `coderabbit review --uncommitted --include-untracked` from your terminal.
 :::
 
 ## 1. Add the Server
 
-In **Settings → Tools**, select **Add server**, name it `coderabbit`, and set the URL to `https://mcp.coderabbit.ai/`.
+In **Settings → Tools**, select **Add server**, name it `coderabbit`, and set the URL to `https://mcp.coderabbit.ai/`. For an EU organization, use `https://mcp.eu.coderabbit.ai/`.
 
 ## 2. Sign In
 
