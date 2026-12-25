@@ -20,7 +20,7 @@ The official description says you can roughly do the following.
 - Get reviews of uncommitted or committed changes
 - See fix suggestions and concerns displayed line by line
 - Fix simple findings with a single click
-- Hand complex findings to an AI agent (Claude Code, Cursor, GitHub Copilot, and so on) and have it make the fix
+- Hand complex findings to an AI agent (Claude Code, Grok Build, GitHub Copilot, and so on) and have it make the fix
 
 You can use IDE reviews even on the free plan. However, there is a cap (rate limit) on how many times per day you can run one.
 
@@ -33,10 +33,10 @@ This extension does not work fully offline. It can review your local uncommitted
 The three editors the official docs list as supported are the following.
 
 - VS Code
-- Cursor
+- Grok Build
 - Devin Desktop
 
-Cursor and Devin Desktop are editors based on VS Code, so basically the same extension runs as is. This chapter proceeds using VS Code as the example.
+Grok Build and Devin Desktop are editors based on VS Code, so basically the same extension runs as is. This chapter proceeds using VS Code as the example.
 
 ## Prerequisites
 
@@ -51,10 +51,9 @@ Open VS Code and click the Extensions icon in the sidebar on the left.
 
 Type `coderabbit` into the search box, and an extension named "CodeRabbit" (publisher: CodeRabbit Inc.) appears. Select it and press the "Install" button.
 
-If you want to install it directly from the browser, you can also do so from the following links.
+If you want to install it directly from the browser, you can also do so from the following link.
 
-- [Visual Studio Marketplace: CodeRabbit](https://marketplace.visualstudio.com/items?itemName=CodeRabbit.coderabbit-vscode)
-- Short link: [https://coderabbit.link/vscode](https://coderabbit.link/vscode)
+- [Visual Studio Marketplace: CodeRabbit](https://coderabbit.link/vscode)
 
 Open the link and press "Install," and VS Code launches and switches to the extension's install screen.
 
@@ -96,7 +95,7 @@ The CodeRabbit extension provides the following settings. You can leave them as 
 
 The "Fix with AI" that appears under `Agent Type` above is a feature that hands a CodeRabbit finding to an AI agent and has it make the fix. Beyond small fixes you can apply with a single click, you can delegate complex fixes to an agent such as Claude Code. If you select `Clipboard`, you can copy the instruction to the clipboard and hand it over manually even without a compatible agent.
 
-## What You Now Have
+## Summary So Far
 
 - The CodeRabbit extension is installed in VS Code and you can open its sidebar
 - You are logged in with your CodeRabbit account

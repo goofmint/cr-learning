@@ -1,0 +1,33 @@
+---
+title: Claudeデスクトップアプリ・Webでセットアップする
+sidebar_label: Claudeデスクトップ
+---
+
+# Claudeデスクトップアプリ・Webでセットアップする
+
+ClaudeデスクトップアプリとClaude WebからCodeRabbitに接続するための手順です。CodeRabbit CLIは不要です。
+
+:::warning[手元の変更のレビューはClaude Codeで行います]
+この連携は、PRに対するCodeRabbitのレビュー結果を会話で確認するためのものです。次章の [CLIレビューを体験する](../17-experience-cli-review.mdx) は、[CLIをインストールする](../15-cli-installation.mdx) のClaude Codeの手順で進めてください。
+:::
+
+## 1. プラグインを追加する
+
+1. サイドバーの **Plugins**（[claude.ai/plugins](https://claude.ai/plugins)）を開きます
+2. **CodeRabbit** を検索して選択し、**Add** をクリックします
+
+## 2. コネクタに接続する
+
+1. **Plugins** を開き、**Connectors** で絞り込みます
+2. **CodeRabbit** を選び、**Connect** をクリックします
+3. ブラウザでCodeRabbitの組織を選び、権限を確認します
+
+## 3. 接続を確認する
+
+チャットで、アクセスできるPRのURLを貼り、CodeRabbitの未解決の指摘をまとめるよう依頼します。
+
+```text
+このPRでCodeRabbitが指摘している未解決の項目をまとめて
+```
+
+詳しくは、公式ドキュメントの [CodeRabbit for Claude on the web and desktop](https://docs.coderabbit.ai/cli/claude) を確認してください。

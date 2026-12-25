@@ -1,0 +1,34 @@
+---
+title: Set Up with Other Agents (Skills)
+sidebar_label: Other Agents (Skills)
+---
+
+# Set Up with Other Agents (Skills)
+
+For agents without a dedicated plugin, you use CodeRabbit Skills. The agent reads the Skills and calls the CodeRabbit CLI when you ask.
+
+Finish steps 1 to 3 of [Install the CLI](../15-cli-installation.mdx) to install the CodeRabbit CLI and log in before you continue.
+
+## 1. Install the Skills
+
+The following command makes the CodeRabbit CLI detect installed agents (Codex, Claude Code, Grok Build, Gemini CLI, and GitHub Copilot) and install the Skills. It shows the install locations, so confirm and continue.
+
+```bash
+cr skills
+```
+
+If your agent is not in that list, install with the following command.
+
+```bash
+npx skills add coderabbitai/skills
+```
+
+## 2. Request a Review
+
+Ask your agent in plain language.
+
+```text
+Review my current changes with CodeRabbit
+```
+
+For details, see [CodeRabbit Skills](https://docs.coderabbit.ai/cli/skills) in the official documentation.

@@ -10,7 +10,7 @@ title: Implement Folder Organization
 Add a feature to Bookmark Demo that organizes bookmarks into folders.
 
 :::note[How to Proceed in This Chapter]
-This chapter assumes you implement the feature using an AI coding tool (Codex CLI, Claude Code, Cursor, GitHub Copilot, and so on).
+This chapter assumes you implement the feature using an AI coding tool (Codex CLI, Claude Code, Grok Build, GitHub Copilot, and so on).
 :::
 
 ## The Folder Feature \{#feature}
@@ -40,14 +40,6 @@ This time we add the following five things.
 | 4 | Add folder selection, per-folder filtering, and a folder management UI to the screen | `src/client/App.tsx`, `src/client/styles.css` |
 | 5 | Add tests for the API and the screen | `test/worker.test.ts`, `test/App.test.tsx`, and others |
 
-The feature policy is as follows.
-
-- Provide an Uncategorized folder in the initial state.
-- After the migration, put existing bookmarks into Uncategorized.
-- The Uncategorized folder cannot be deleted.
-- When a folder is deleted, move the bookmarks that were in it to Uncategorized.
-- Adding folder organization must not break the existing search, tag, add, edit, and delete operations.
-
 ## The Overall Implementation \{#flow}
 
 When the screen opens, the React UI fetches the bookmark list and the folder list. The user switches what is shown from the folder list on the left or at the top, and chooses which folder a bookmark belongs to when creating or editing it.
@@ -71,8 +63,6 @@ Confirm that all the steps in [Prepare the Development Environment](environment-
 Next, create a working Branch. Keep `main` as-is and make changes on a dedicated Branch.
 
 ```bash
-git checkout main
-git pull
 git checkout -b feature/bookmark-folders
 ```
 
@@ -83,7 +73,7 @@ A prepared sample that supports this chapter's folder organization feature is av
 
 https://github.com/goofmint/bookmark-demo/releases/download/folder/folder.zip
 
-You can proceed by swapping the `src/test/migrations` included in this ZIP file with the `src/test/migrations` in your local project.
+You can also proceed by replacing the files in your local project with everything extracted from the ZIP.
 :::
 
 ## Sample Prompts \{#prompts}
@@ -93,17 +83,7 @@ From here are the sample prompts per step.
 ### Step 1: Implement the database and the API
 
 ```prompt
-Check the existing server implementation and database structure, and implement only the "database" and "server API" needed to organize bookmarks into folders.
-
-In this step, change only the following files. Do the changes to the screen (React) and the addition of tests in separate steps, so do not do them in this step.
-
-- Migration: add a folder table and a column on bookmarks for the folder they belong to
-- Shared type definitions: add a folder type (`src/shared/`)
-- Server API: listing, creating, renaming, and deleting folders, and specifying a folder when creating or updating a bookmark (`src/server/app.ts`)
-
-Make it possible to list, create, rename, and delete folders. Treat existing bookmarks as uncategorized, and make sure that deleting a folder does not delete the bookmarks themselves.
-
-Change the existing search, tag, add, edit, and delete behavior as little as possible, and match how the current code is written. Do not change anything under `src/client/` or `test/` in this step.
+Implement the database and server API so that bookmarks can be organized into folders. Make it possible to list, create, rename, and delete folders, and to specify a folder when creating or updating a bookmark. The screen and tests come in later steps, so do not change them in this step. Match how the existing code is written.
 ```
 
 ### Step 2: Add folder operations to the screen

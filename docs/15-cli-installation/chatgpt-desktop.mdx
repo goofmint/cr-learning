@@ -1,0 +1,30 @@
+---
+title: ChatGPTデスクトップアプリでセットアップする
+sidebar_label: ChatGPTデスクトップ
+---
+
+# ChatGPTデスクトップアプリでセットアップする
+
+ChatGPTデスクトップアプリのCodexモードからCodeRabbitのレビューを使うための手順です。Codex CLIは不要です。
+
+[CLIをインストールする](../15-cli-installation.mdx) の手順1〜3で、CodeRabbit CLIのインストールとログインを済ませてから進めてください。
+
+## 1. プラグインをインストールする
+
+1. ChatGPTデスクトップアプリを開き、サインインします
+2. **Plugins** を開き、**CodeRabbit** を検索します
+3. **+** を選択してインストールします
+
+## 2. Codexモードでチャットを開始する
+
+**Codex** に切り替え、`bookmark-demo` フォルダで新しいローカルチャットを開始します。
+
+## 3. レビューを依頼する
+
+チャットで自然文で依頼します。初回は、プラグインがCodeRabbit CLIのログイン状態を確認します。
+
+```text
+CodeRabbitで現在の変更をレビューして
+```
+
+詳しくは、公式ドキュメントの [CodeRabbit for ChatGPT and Codex CLI](https://docs.coderabbit.ai/cli/codex-integration) を確認してください。

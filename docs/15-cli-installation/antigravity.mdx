@@ -1,0 +1,43 @@
+---
+title: Antigravityでセットアップする
+sidebar_label: Antigravity
+---
+
+# Antigravityでセットアップする
+
+Google Antigravityのアプリ、またはCLI（`agy`）からCodeRabbitのレビューを使うための手順です。
+
+[CLIをインストールする](../15-cli-installation.mdx) の手順1〜3で、CodeRabbit CLIのインストールとログインを済ませてから進めてください。
+
+:::note[Antigravity IDEの場合]
+VS CodeベースのAntigravity IDEでは、CodeRabbitのIDE拡張を使います。[VS Code拡張をセットアップする](../11-vscode-extension-setup.mdx) を参照してください。
+:::
+
+## 1. プラグインをインストールする
+
+### アプリの場合
+
+左サイドバーの **Customizations** を開き、マーケットプレイスで **CodeRabbit** を探して、カードの **+** をクリックします。
+
+### CLIの場合
+
+```bash
+agy plugin install coderabbit
+```
+
+## 2. インストールを確認する
+
+- アプリ：**Customizations** > **Installed** にCodeRabbitが表示される
+- CLI：`agy plugin list` で `coderabbit` が有効になっている
+
+## 3. レビューを依頼する
+
+Antigravityに自然文で依頼します。
+
+```text
+CodeRabbitで現在の変更をレビューして
+```
+
+レビューには時間がかかることがあります。スキルが起動しない場合は、「code-reviewスキルを使って」のようにスキル名を添えて依頼します。
+
+詳しくは、公式ドキュメントの [CodeRabbit for Antigravity](https://docs.coderabbit.ai/cli/antigravity) を確認してください。

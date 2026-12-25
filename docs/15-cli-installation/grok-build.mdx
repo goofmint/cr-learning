@@ -1,0 +1,30 @@
+---
+title: Grok Buildでセットアップする
+sidebar_label: Grok Build
+---
+
+# Grok Buildでセットアップする
+
+Grok BuildのAgentチャットからCodeRabbitのレビューを使うための手順です。
+
+[CLIをインストールする](../15-cli-installation.mdx) の手順1〜3で、CodeRabbit CLIのインストールとログインを済ませてから進めてください。
+
+## 1. プラグインをインストールする
+
+Grok Buildで `bookmark-demo` フォルダを開き、Agentチャットで次を入力します。
+
+```text
+/add-plugin coderabbit
+```
+
+マーケットプレイスで **CodeRabbit** を検索してインストールしても同じです。
+
+## 2. レビューを依頼する
+
+Agentチャットで自然文で依頼します。
+
+```text
+CodeRabbitで現在の変更をレビューして
+```
+
+詳しくは、公式ドキュメントの [CodeRabbit for Grok Build](https://docs.coderabbit.ai/cli/cursor-integration) を確認してください。
